@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="css/bulma.min.css">
+    <link rel="stylesheet" href="css/material-design-iconic-font.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-half box">
+                    <h2 class="title is-4 has-text-centered">Recuperación de contraseña</h2>
+
+                    <!-- Aquí aparecerán los mensajes -->
+                    <div id="mensaje"></div>
+
+                    <form action="recuperar.php" method="post">
+                        <div class="field">
+                            <label class="label">Correo electrónico</label>
+                            <div class="control">
+                                <input type="email" name="email" class="input" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label">Contraseña actual</label>
+                            <div class="control">
+                                <input type="password" name="password_actual" class="input" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label">Nueva contraseña</label>
+                            <div class="control">
+                                <input type="password" name="nueva_password" class="input" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label">Repetir nueva contraseña</label>
+                            <div class="control">
+                                <input type="password" name="repetir_password" class="input" required>
+                            </div>
+                        </div>
+                        <div class="field has-text-centered">
+                            <button type="submit" class="button is-primary">Cambiar contraseña</button>
+                        </div>
+                        <div class="field has-text-centered">
+                            <a href="login.html" class="button">Volver al login</button></a>                          
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+// Mostrar mensajes si hay parámetros en la URL
+const params = new URLSearchParams(window.location.search);
+const mensaje = params.get('mensaje');
+const mensajeEl = document.getElementById('mensaje');
+
+if (mensaje) {
+    let tipo = mensaje.startsWith('Error') ? 'is-danger' : 'is-success';
+    mensajeEl.innerHTML = `<div class="notification ${tipo}">${decodeURIComponent(mensaje)}</div>`;
+}
+</script>
+</body>
+</html>
